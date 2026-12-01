@@ -537,8 +537,10 @@ Output: [2]*/
     ///  Two pointers approach
     @Test
     void findTripletsThreeSum() {
-        int[] arr = {1, 2, 3, 4, 5, 6, 9, 10};
-        int target = 11;
+       // int[] arr = {1, 2, 3, 4, 5, 6, 9, 10};
+        int [] arr = {4,5,6,7,4,2,1,7,3,2,8};
+
+        int target = 23;
         int n = arr.length;
 
         for (int i = 0; i < n - 2; i++) {
@@ -836,6 +838,96 @@ Explanation: There’s.md no common prefix in the given strings.*/
             oddThread.join();
 
             System.out.println("HI" + printer.number);
+        }
+    }
+    /*
+    * undrstanding an reinvenction
+    * */
+    @Test
+    public  void maxArea () {
+        int[] height = {2, 1, 8, 6, 4, 6, 5, 5};
+        int left = 0;
+        int right = height.length - 1;
+        int maxWater = 0;
+
+        while (left < right) {
+            int width = right - left;
+            int waterHeight = Math.min(height[left], height[right]);
+            maxWater = Math.max(maxWater, width * waterHeight);
+
+            if (height[left] <= height[right]) {
+                left++;
+            } else {
+                right--;
+            }
+        }
+
+        System.out.print( maxWater);
+    }
+    @Test
+    public void  maxProfit() {
+        int buy = 0;   // left pointer: index of the lowest price so far
+        int best = 0;
+        int [] prices = {88,1,2,87,3,4,5,6,7,88,9};
+        for (int i = 1; i < prices.length; i++) {  // i is the right pointer (sell day)
+            if (prices[i] < prices[buy]) {
+                buy = i;
+            } else {
+                best = Math.max(best, prices[i] - prices[buy]);
+            }
+        }
+        System.out.print(best);
+    }
+    public void moveZeroes(int[] nums) {
+        int j = 0;  // next position for a non-zero element
+
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] != 0) {
+                int temp = nums[j];
+                nums[j] = nums[i];
+                nums[i] = temp;
+                j++;
+            }
+        }
+    }
+    @Test
+    public void mergeIntervals() {
+
+        int[][] arr = {
+                {7, 8},
+                {1, 5},
+                {2, 4},
+                {4, 6}
+        };
+
+        // Step 1: Sort based on starting interval
+        Arrays.sort(arr, (a, b) -> Integer.compare(a[0], b[0]));
+
+        List<int[]> res = new ArrayList<>();
+
+        // Step 2: Iterate through intervals
+        for (int[] interval : arr) {
+
+            // If result is empty OR no overlap
+            if (res.isEmpty() ||
+                    res.get(res.size() - 1)[1] < interval[0]) {
+
+                res.add(interval);
+
+            } else {
+
+                // Merge overlapping intervals
+                int[] last = res.get(res.size() - 1);
+
+                last[1] = Math.max(last[1], interval[1]);
+            }
+        }
+
+        // Step 3: Print result
+        for (int[] interval : res) {
+            System.out.println(
+                    interval[0] + " " + interval[1]
+            );
         }
     }
 }
